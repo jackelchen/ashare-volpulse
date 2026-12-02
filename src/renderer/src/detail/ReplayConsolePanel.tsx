@@ -29,6 +29,7 @@ import {
   resolveSymbolPrice,
   resolveSymbolTurnover,
 } from '../utils/format';
+import { scaledFontSize } from '../utils/uiScale';
 import { EnergyDualChart } from './EnergyDualChart';
 
 interface NumericParamDraftStrings {
@@ -199,6 +200,7 @@ export interface ReplayConsoleContentProps {
   onAlertSymbolFilterChange: (filter: 'ALL' | 'SELECTED') => void;
   onAlertDirectionFilterChange: (filter: 'ALL' | AlertDirection) => void;
   onClickAlertItem: (item: AlertDispatchPayload) => void;
+  fontScale?: number;
 }
 
 export function ReplayConsoleContent({
@@ -230,6 +232,7 @@ export function ReplayConsoleContent({
   onAlertSymbolFilterChange,
   onAlertDirectionFilterChange,
   onClickAlertItem,
+  fontScale = 1,
 }: ReplayConsoleContentProps) {
   const market = replayState?.marketState ?? null;
   const availableDates = replayState?.availableDates ?? [];
@@ -406,11 +409,11 @@ export function ReplayConsoleContent({
         <section className="panel-card compact-card replay-params-card">
           <div className="replay-params-head">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: '12px' }}>回放独立告警参数</strong>
+              <strong style={{ fontSize: scaledFontSize(12) }}>回放独立告警参数</strong>
               <span className="badge badge-muted">
                 {replayState?.isCustomParams ? '当前使用回放临时参数（未改动实盘）' : '当前继承实盘配置'}
               </span>
-              {applyTip && <span className="tone-up" style={{ fontSize: '11px' }}>{applyTip}</span>}
+              {applyTip && <span className="tone-up" style={{ fontSize: scaledFontSize(11) }}>{applyTip}</span>}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <button
@@ -753,13 +756,13 @@ export function ReplayConsoleContent({
         <section className="panel-card compact-card">
           <div className="detail-symbol-head">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: '14px' }}>{displayName}</strong>
+              <strong style={{ fontSize: scaledFontSize(14) }}>{displayName}</strong>
               <span className="muted-mono">{selectedSymbol}</span>
               {selectedSnapshot?.scope && (
                 <span className="scope-tag">{selectedSnapshot.scope}</span>
               )}
               {currentPrice !== null && (
-                <span style={{ fontSize: '13px', fontWeight: 600 }}>
+                <span style={{ fontSize: scaledFontSize(13), fontWeight: 600 }}>
                   {formatPrice(currentPrice, selectedSymbol)}{' '}
                   <span className={getSignedToneClass(currentChangePct)}>
                     {formatSignedPct(currentChangePct, 2)}
@@ -808,7 +811,7 @@ export function ReplayConsoleContent({
             </div>
             <div className="metric-item">
               <div className="metric-label">预测全天 / 09:25 竞价</div>
-              <div className="metric-value" style={{ fontSize: '14px' }}>
+              <div className="metric-value" style={{ fontSize: scaledFontSize(14) }}>
                 {formatTurnover(metrics?.predictedFullDayTurnover)} /{' '}
                 <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>
                   {formatTurnover(auctionTurnover)}
@@ -827,6 +830,7 @@ export function ReplayConsoleContent({
             symbol={selectedSymbol}
             alerts={alerts}
             slopeWindow={metrics?.slopeWindow ?? params?.slopeWindow ?? 5}
+            fontScale={fontScale}
           />
           <div className="chart-meta-bar">
             <span>
@@ -946,6 +950,7 @@ export interface ReplayConsolePanelProps {
   launchRequest: ReplayLaunchRequest | null;
   onLaunchRequestConsumed?: (seq: number) => void;
   onMonitorConfigApplied: (next: MonitorConfig) => void;
+  fontScale?: number;
 }
 
 export function ReplayConsolePanel({
@@ -953,6 +958,7 @@ export function ReplayConsolePanel({
   launchRequest,
   onLaunchRequestConsumed,
   onMonitorConfigApplied,
+  fontScale = 1,
 }: ReplayConsolePanelProps) {
   const [replayState, setReplayState] = useState<ReplaySessionState | null>(null);
   const [selectedSymbol, setSelectedSymbol] = useState<string>(
@@ -1332,6 +1338,7 @@ export function ReplayConsolePanel({
       onAlertSymbolFilterChange={setAlertSymbolFilter}
       onAlertDirectionFilterChange={setAlertDirectionFilter}
       onClickAlertItem={handleClickAlertItem}
+      fontScale={fontScale}
     />
   );
 }

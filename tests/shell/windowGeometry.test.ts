@@ -8,6 +8,7 @@ vi.mock('electron', () => ({
 
 import {
   BossVisibilityController,
+  clampHudFontScale,
   clampHudOpacity,
   clampHudStandardSize,
   computeDetailOverlayBounds,
@@ -44,6 +45,15 @@ describe('windowGeometry', () => {
     expect(clampHudOpacity(1.5)).toBe(1.0);
     expect(clampHudOpacity(Number.NaN)).toBe(0.9);
     expect(clampHudOpacity(Number.POSITIVE_INFINITY)).toBe(0.9);
+  });
+
+  it('clamps HUD font scale to [0.8, 1.4] and falls back on non-finite input', () => {
+    expect(clampHudFontScale(0.5)).toBe(0.8);
+    expect(clampHudFontScale(0.9)).toBe(0.9);
+    expect(clampHudFontScale(1.157)).toBe(1.16);
+    expect(clampHudFontScale(3)).toBe(1.4);
+    expect(clampHudFontScale(Number.NaN)).toBe(1);
+    expect(clampHudFontScale(Number.NEGATIVE_INFINITY)).toBe(1);
   });
 
   it('places default HUD inside primary workArea top-right without overlapping taskbar', () => {

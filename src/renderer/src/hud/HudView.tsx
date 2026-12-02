@@ -11,6 +11,7 @@ import type {
   SymbolEnergySnapshot,
 } from '../../../shared/types';
 import { playAlertSound } from '../audio/alertSound';
+import { applyUiFontScale, scaledFontSize } from '../utils/uiScale';
 import {
   formatClockTime,
   formatPhaseLabel,
@@ -429,7 +430,7 @@ export function HudContent({
             </span>
             <span
               className={getSignedToneClass(total?.metrics?.cumRatioPct)}
-              style={{ fontSize: '12px', fontWeight: 600 }}
+              style={{ fontSize: scaledFontSize(12), fontWeight: 600 }}
             >
               {total?.metrics?.cumRatioPct !== null && total?.metrics?.cumRatioPct !== undefined
                 ? `${formatSignedPct(total.metrics.cumRatioPct, 1)} / ${formatSignedTurnover(total.metrics.cumDiff)}`
@@ -653,6 +654,11 @@ export function HudView() {
   const [watchlistExpanded, setWatchlistExpanded] = useState<boolean>(true);
   const [trayBannerDismissed, setTrayBannerDismissed] = useState<boolean>(false);
   const pulseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 界面字体缩放倍率写入根节点，HUD 内所有字号统一跟随
+  useEffect(() => {
+    applyUiFontScale(shell?.settings.hudFontScale ?? 1);
+  }, [shell?.settings.hudFontScale]);
 
   useEffect(() => {
     if (shell?.trayStatus.available) {

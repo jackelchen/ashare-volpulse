@@ -32,6 +32,7 @@ import {
 } from './ReplayConsolePanel';
 import { SettingsPanel } from './SettingsPanel';
 import { WatchlistPanel } from './WatchlistPanel';
+import { applyUiFontScale, scaledFontSize } from '../utils/uiScale';
 
 const MANAGED_INDEX_SET = new Set<string>(ALL_INDEX_SYMBOLS);
 
@@ -96,6 +97,11 @@ export function DetailView() {
   useEffect(() => {
     loadAlerts(alertScope, activeTradeDate);
   }, [alertScope, activeTradeDate, loadAlerts]);
+
+  // 界面字体缩放倍率写入根节点，详情浮层内所有字号统一跟随
+  useEffect(() => {
+    applyUiFontScale(shell?.settings.hudFontScale ?? 1);
+  }, [shell?.settings.hudFontScale]);
 
   useEffect(() => {
     const applyShellState = (next: DesktopShellState, isInitial: boolean) => {
@@ -353,7 +359,7 @@ export function DetailView() {
       <div className="detail-shell">
         <header className="detail-header drag-region">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <strong style={{ fontSize: '14px' }}>A 股实时能量看板</strong>
+            <strong style={{ fontSize: scaledFontSize(14) }}>A 股实时能量看板</strong>
             {replay ? (
               <span className="badge badge-warn">
                 回放 {replay.tradeDate} · {replay.currentTimeLabel} ({replay.stepIndex}/
@@ -464,13 +470,13 @@ export function DetailView() {
               <section className="panel-card compact-card">
                 <div className="detail-symbol-head">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <strong style={{ fontSize: '14px' }}>{displayName}</strong>
+                    <strong style={{ fontSize: scaledFontSize(14) }}>{displayName}</strong>
                     <span className="muted-mono">{selectedSymbol}</span>
                     {selectedSnapshot?.scope && (
                       <span className="scope-tag">{selectedSnapshot.scope}</span>
                     )}
                     {currentPrice !== null && (
-                      <span style={{ fontSize: '13px', fontWeight: 600 }}>
+                      <span style={{ fontSize: scaledFontSize(13), fontWeight: 600 }}>
                         {formatPrice(currentPrice, selectedSymbol)}{' '}
                         <span className={getSignedToneClass(currentChangePct)}>
                           {formatSignedPct(currentChangePct, 2)}
@@ -530,7 +536,7 @@ export function DetailView() {
                   </div>
                   <div className="metric-item">
                     <div className="metric-label">预测全天 / 09:25 竞价</div>
-                    <div className="metric-value" style={{ fontSize: '14px' }}>
+                    <div className="metric-value" style={{ fontSize: scaledFontSize(14) }}>
                       {formatTurnover(metrics?.predictedFullDayTurnover)} /{' '}
                       <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>
                         {formatTurnover(auctionTurnover)}
@@ -563,6 +569,7 @@ export function DetailView() {
                   symbol={selectedSymbol}
                   alerts={alerts}
                   slopeWindow={metrics?.slopeWindow ?? monitorConfig?.slopeWindow ?? 5}
+                  fontScale={shell?.settings.hudFontScale ?? 1}
                 />
                 <div className="chart-meta-bar">
                   <span>
@@ -588,6 +595,7 @@ export function DetailView() {
               launchRequest={replayLaunchRequest}
               onLaunchRequestConsumed={handleLaunchRequestConsumed}
               onMonitorConfigApplied={(next) => setMonitorConfig(next)}
+              fontScale={shell?.settings.hudFontScale ?? 1}
             />
           )}
 

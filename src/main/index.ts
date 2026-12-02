@@ -246,6 +246,15 @@ function updateHudOpacity(opacity: number): DesktopShellState {
   return syncShellState();
 }
 
+function updateHudFontScale(scale: number): DesktopShellState {
+  if (!settingsStore || !shellSettings) {
+    throw new Error('Desktop shell is not ready.');
+  }
+  const normalized = settingsStore.setHudFontScale(scale);
+  shellSettings = { ...shellSettings, hudFontScale: normalized };
+  return syncShellState();
+}
+
 function updateAutoLaunch(enabled: boolean): DesktopShellState {
   if (!settingsStore || !shellSettings) {
     throw new Error('Desktop shell is not ready.');
@@ -573,6 +582,13 @@ function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.SHELL_SET_OPACITY, (_event, opacity: number): DesktopShellState => {
     return updateHudOpacity(opacity);
   });
+
+  ipcMain.handle(
+    IPC_CHANNELS.SHELL_SET_FONT_SCALE,
+    (_event, scale: number): DesktopShellState => {
+      return updateHudFontScale(scale);
+    }
+  );
 
   ipcMain.handle(
     IPC_CHANNELS.SHELL_SET_ALWAYS_ON_TOP,

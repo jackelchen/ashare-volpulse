@@ -51,6 +51,8 @@ const api: PreloadApi = {
   hideDetail: () => ipcRenderer.invoke(IPC_CHANNELS.SHELL_HIDE_DETAIL),
   hideHud: () => ipcRenderer.invoke(IPC_CHANNELS.SHELL_HIDE_HUD),
   setHudOpacity: (opacity: number) => ipcRenderer.invoke(IPC_CHANNELS.SHELL_SET_OPACITY, opacity),
+  setHudFontScale: (scale: number) =>
+    ipcRenderer.invoke(IPC_CHANNELS.SHELL_SET_FONT_SCALE, scale),
   setAlwaysOnTop: (alwaysOnTop: boolean) =>
     ipcRenderer.invoke(IPC_CHANNELS.SHELL_SET_ALWAYS_ON_TOP, alwaysOnTop),
   setMuted: (muted: boolean) => ipcRenderer.invoke(IPC_CHANNELS.SHELL_SET_MUTED, muted),

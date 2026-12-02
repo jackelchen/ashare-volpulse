@@ -255,6 +255,7 @@ export const APP_START_MENU_SHORTCUT_FILENAME = 'A股能量看板.lnk';
 export const SETTING_HUD_POSITION = 'shell.hudPosition';
 export const SETTING_HUD_SIZE = 'shell.hudSize';
 export const SETTING_HUD_OPACITY = 'shell.hudOpacity';
+export const SETTING_HUD_FONT_SCALE = 'shell.hudFontScale';
 export const SETTING_ALWAYS_ON_TOP = 'shell.alwaysOnTop';
 export const SETTING_MUTED = 'shell.muted';
 export const SETTING_BOSS_KEY = 'shell.bossKey';
@@ -269,6 +270,11 @@ export const ALLOWED_SLOPE_WINDOWS = [3, 5, 10] as const;
 export const DEFAULT_HUD_OPACITY = 0.9;
 export const MIN_HUD_OPACITY = 0.3;
 export const MAX_HUD_OPACITY = 1.0;
+
+/** 界面字体缩放倍率（作用于 HUD、详情浮层与图表） */
+export const DEFAULT_HUD_FONT_SCALE = 1.0;
+export const MIN_HUD_FONT_SCALE = 0.8;
+export const MAX_HUD_FONT_SCALE = 1.4;
 export const DEFAULT_BOSS_KEY = 'Alt+Shift+A';
 export const DEFAULT_HUD_MODE = 'standard' as const;
 export const HUD_MINIMAL_WATCHLIST_LIMIT = 3;

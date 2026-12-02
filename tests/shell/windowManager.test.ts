@@ -206,6 +206,7 @@ function makeSettings(overrides?: Partial<DesktopShellSettings>): DesktopShellSe
     hudPosition: null,
     hudSize: null,
     hudOpacity: 0.85,
+    hudFontScale: 1,
     alwaysOnTop: true,
     muted: false,
     bossKey: 'Alt+Shift+A',

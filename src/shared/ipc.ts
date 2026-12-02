@@ -58,6 +58,7 @@ export const IPC_CHANNELS = {
   SHELL_HIDE_DETAIL: 'shell:hide-detail',
   SHELL_HIDE_HUD: 'shell:hide-hud',
   SHELL_SET_OPACITY: 'shell:set-opacity',
+  SHELL_SET_FONT_SCALE: 'shell:set-font-scale',
   SHELL_SET_ALWAYS_ON_TOP: 'shell:set-always-on-top',
   SHELL_SET_MUTED: 'shell:set-muted',
   SHELL_SET_BOSS_KEY: 'shell:set-boss-key',
@@ -106,6 +107,7 @@ export interface PreloadApi {
   hideDetail(): Promise<DesktopShellState>;
   hideHud(): Promise<DesktopShellState>;
   setHudOpacity(opacity: number): Promise<DesktopShellState>;
+  setHudFontScale(scale: number): Promise<DesktopShellState>;
   setAlwaysOnTop(alwaysOnTop: boolean): Promise<DesktopShellState>;
   setMuted(muted: boolean): Promise<DesktopShellState>;
   setBossKey(accelerator: string): Promise<BossKeyStatus>;

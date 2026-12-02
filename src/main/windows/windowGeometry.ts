@@ -1,4 +1,5 @@
 import {
+  DEFAULT_HUD_FONT_SCALE,
   DEFAULT_HUD_OPACITY,
   HUD_DEFAULT_HEIGHT,
   HUD_DEFAULT_WIDTH,
@@ -8,7 +9,9 @@ import {
   HUD_MINIMAL_WIDTH,
   HUD_MIN_HEIGHT,
   HUD_MIN_WIDTH,
+  MAX_HUD_FONT_SCALE,
   MAX_HUD_OPACITY,
+  MIN_HUD_FONT_SCALE,
   MIN_HUD_OPACITY,
 } from '../../shared/constants';
 import type { HudMode, WindowPosition, WindowSize } from '../../shared/types';
@@ -75,6 +78,13 @@ export function getHudMaxSizeForMode(mode: HudMode): Size {
 export function clampHudOpacity(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_HUD_OPACITY;
   const clamped = Math.max(MIN_HUD_OPACITY, Math.min(MAX_HUD_OPACITY, value));
+  return Math.round(clamped * 100) / 100;
+}
+
+/** 将 HUD 字体缩放倍率钳制在 [0.8, 1.4]，非法值回退默认值 */
+export function clampHudFontScale(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_HUD_FONT_SCALE;
+  const clamped = Math.max(MIN_HUD_FONT_SCALE, Math.min(MAX_HUD_FONT_SCALE, value));
   return Math.round(clamped * 100) / 100;
 }
 

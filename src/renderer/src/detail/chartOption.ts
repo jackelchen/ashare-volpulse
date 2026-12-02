@@ -53,7 +53,12 @@ export function formatAxisNumber(val: number, unit: string): string {
  * - 上图累计成交额与下图 1 分钟增量各自独立选择金额单位（亿 / 万 / 元），杜绝中小盘个股下表刻度全显示 0.0亿
  * - 复用实例增量 setOption，3 秒高频刷新无闪烁、无内存泄漏
  */
-export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCoreOption {
+export function buildEnergyChartOption(
+  dataset: EnergyChartDataset,
+  fontScale = 1
+): EChartsCoreOption {
+  // ECharts 由 canvas 绘制，不继承 CSS 变量，需按界面字体缩放倍率同步换算字号
+  const fs = (px: number): number => Math.max(1, Math.round(px * fontScale));
   const cumScale = pickTurnoverAxisUnit(dataset.todayCum, dataset.prevCum);
   const barScale = pickTurnoverAxisUnit(dataset.todayBar, dataset.prevBar);
 
@@ -132,7 +137,7 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
       itemWidth: 12,
       itemHeight: 8,
       itemGap: 12,
-      textStyle: { color: '#8b949e', fontSize: 11 },
+      textStyle: { color: '#8b949e', fontSize: fs(11) },
       data: [
         '今日累计',
         '昨日累计',
@@ -148,11 +153,11 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         type: 'cross',
         lineStyle: { color: 'rgba(139, 148, 158, 0.5)', width: 1, type: 'dashed' },
         crossStyle: { color: 'rgba(139, 148, 158, 0.45)' },
-        label: { backgroundColor: '#1f2937', color: '#e6edf3', fontSize: 10 },
+        label: { backgroundColor: '#1f2937', color: '#e6edf3', fontSize: fs(10) },
       },
       backgroundColor: 'rgba(13, 17, 23, 0.96)',
       borderColor: 'rgba(139, 148, 158, 0.35)',
-      textStyle: { color: '#e6edf3', fontSize: 11 },
+      textStyle: { color: '#e6edf3', fontSize: fs(11) },
       formatter: (rawParams: unknown) => {
         const list = Array.isArray(rawParams) ? rawParams : [];
         if (list.length === 0) return '';
@@ -247,7 +252,7 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         axisTick: { show: false },
         axisLabel: {
           color: '#8b949e',
-          fontSize: 10,
+          fontSize: fs(10),
           margin: 8,
           interval: 0,
           alignMinLabel: 'left',
@@ -268,11 +273,11 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         gridIndex: 0,
         name: `累计(${cumScale.unit})`,
         nameGap: 10,
-        nameTextStyle: { color: '#6e7681', fontSize: 10, align: 'right', padding: [0, 4, 0, 0] },
+        nameTextStyle: { color: '#6e7681', fontSize: fs(10), align: 'right', padding: [0, 4, 0, 0] },
         splitNumber: 3,
         axisLabel: {
           color: '#8b949e',
-          fontSize: 10,
+          fontSize: fs(10),
           margin: 8,
           formatter: (val: number) => formatAxisNumber(val, cumScale.unit),
         },
@@ -284,12 +289,12 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         show: hasPrice,
         name: dataset.priceSeriesName,
         nameGap: 10,
-        nameTextStyle: { color: '#79c0ff', fontSize: 10, align: 'left', padding: [0, 0, 0, 4] },
+        nameTextStyle: { color: '#79c0ff', fontSize: fs(10), align: 'left', padding: [0, 0, 0, 4] },
         scale: true,
         splitNumber: 3,
         axisLabel: {
           color: '#79c0ff',
-          fontSize: 10,
+          fontSize: fs(10),
           margin: 8,
           formatter: (val: number) =>
             val.toFixed(isExchangeFundSymbol(dataset.symbol) ? 3 : val >= 1000 ? 0 : 2),
@@ -301,11 +306,11 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         gridIndex: 1,
         name: `增量(${barScale.unit})`,
         nameGap: 10,
-        nameTextStyle: { color: '#6e7681', fontSize: 10, align: 'right', padding: [0, 4, 0, 0] },
+        nameTextStyle: { color: '#6e7681', fontSize: fs(10), align: 'right', padding: [0, 4, 0, 0] },
         splitNumber: 2,
         axisLabel: {
           color: '#8b949e',
-          fontSize: 10,
+          fontSize: fs(10),
           margin: 8,
           formatter: (val: number) => formatAxisNumber(val, barScale.unit),
         },
@@ -316,11 +321,11 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
         gridIndex: 1,
         name: `${dataset.slopeWindow}m量比(%)`,
         nameGap: 10,
-        nameTextStyle: { color: '#d2a8ff', fontSize: 10, align: 'left', padding: [0, 0, 0, 4] },
+        nameTextStyle: { color: '#d2a8ff', fontSize: fs(10), align: 'left', padding: [0, 0, 0, 4] },
         splitNumber: 2,
         axisLabel: {
           color: '#d2a8ff',
-          fontSize: 10,
+          fontSize: fs(10),
           margin: 8,
           formatter: (val: number) => `${val > 0 ? '+' : ''}${Math.round(val)}%`,
         },
@@ -419,7 +424,7 @@ export function buildEnergyChartOption(dataset: EnergyChartDataset): EChartsCore
                 label: {
                   show: true,
                   position: 'right',
-                  fontSize: 9,
+                  fontSize: fs(9),
                   color: '#e6edf3',
                   formatter: (p: { name?: string }) => p.name ?? '',
                 },

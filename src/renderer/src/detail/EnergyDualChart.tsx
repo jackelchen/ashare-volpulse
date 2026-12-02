@@ -34,9 +34,17 @@ export interface EnergyDualChartProps {
   symbol: string;
   alerts: readonly AlertEventRow[];
   slopeWindow?: number;
+  /** 界面字体缩放倍率，用于同步 ECharts canvas 内文字大小 */
+  fontScale?: number;
 }
 
-export function EnergyDualChart({ market, symbol, alerts, slopeWindow }: EnergyDualChartProps) {
+export function EnergyDualChart({
+  market,
+  symbol,
+  alerts,
+  slopeWindow,
+  fontScale = 1,
+}: EnergyDualChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
 
@@ -76,12 +84,12 @@ export function EnergyDualChart({ market, symbol, alerts, slopeWindow }: EnergyD
   useEffect(() => {
     const instance = chartRef.current;
     if (!instance || instance.isDisposed()) return;
-    const option = buildEnergyChartOption(dataset);
+    const option = buildEnergyChartOption(dataset, fontScale);
     instance.setOption(option, {
       notMerge: false,
       replaceMerge: ['series'],
     });
-  }, [dataset]);
+  }, [dataset, fontScale]);
 
   return (
     <div className="chart-container-wrap">

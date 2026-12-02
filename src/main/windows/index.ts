@@ -1,5 +1,6 @@
 export { ShellSettingsStore } from './shellSettingsStore';
 export {
+  clampHudFontScale,
   clampHudOpacity,
   clampHudStandardSize,
   computeDetailOverlayBounds,

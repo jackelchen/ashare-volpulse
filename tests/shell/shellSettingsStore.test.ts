@@ -25,6 +25,7 @@ describe('ShellSettingsStore', () => {
       hudPosition: null,
       hudSize: null,
       hudOpacity: 0.9,
+      hudFontScale: 1,
       alwaysOnTop: true,
       muted: false,
       bossKey: 'Alt+Shift+A',
@@ -40,6 +41,8 @@ describe('ShellSettingsStore', () => {
     expect(store.setHudPosition({ x: 1200.4, y: 48.6 })).toEqual({ x: 1200, y: 49 });
     expect(store.setHudSize({ width: 512.4, height: 619.6 })).toEqual({ width: 512, height: 620 });
     expect(store.setHudOpacity(0.15)).toBe(0.3);
+    expect(store.setHudFontScale(3)).toBe(1.4);
+    expect(store.setHudFontScale(0.5)).toBe(0.8);
     expect(store.setAlwaysOnTop(false)).toBe(false);
     expect(store.setMuted(true)).toBe(true);
     expect(store.setBossKey('  Ctrl+Shift+M  ')).toBe('Ctrl+Shift+M');
@@ -52,6 +55,7 @@ describe('ShellSettingsStore', () => {
       hudPosition: { x: 1200, y: 49 },
       hudSize: { width: 512, height: 620 },
       hudOpacity: 0.3,
+      hudFontScale: 0.8,
       alwaysOnTop: false,
       muted: true,
       bossKey: 'Ctrl+Shift+M',

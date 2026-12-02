@@ -3,6 +3,8 @@ import {
   ALLOWED_SLOPE_WINDOWS,
   CORE_INDICES,
   CORE_INDEX_SYMBOLS,
+  MAX_HUD_FONT_SCALE,
+  MIN_HUD_FONT_SCALE,
   OPTIONAL_INDICES,
   normalizeEnabledCoreIndices,
   normalizeEnabledOptionalIndices,
@@ -21,6 +23,7 @@ import type {
   UninstallCleanupPreview,
   UninstallCleanupResult,
 } from '../../../shared/types';
+import { scaledFontSize } from '../utils/uiScale';
 
 export interface SettingsPanelProps {
   shell: DesktopShellState | null;
@@ -108,7 +111,7 @@ export function UninstallCleanupConfirmModal({
       onClick={onCancel}
     >
       <div className="modal-card cleanup-modal-card" onClick={(e) => e.stopPropagation()}>
-        <h3 style={{ margin: '0 0 8px 0', fontSize: '14px', color: '#ff7b72' }}>
+        <h3 style={{ margin: '0 0 8px 0', fontSize: scaledFontSize(14), color: '#ff7b72' }}>
           确认全量清理并退出应用？
         </h3>
         <div className="setting-desc" style={{ marginBottom: '10px', lineHeight: 1.5 }}>
@@ -552,6 +555,7 @@ export function SettingsPanel({
   };
 
   const opacityPct = Math.round((shell?.settings.hudOpacity ?? 0.9) * 100);
+  const hudFontScale = shell?.settings.hudFontScale ?? 1;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -910,13 +914,13 @@ export function SettingsPanel({
           </div>
 
           {keyFeedback && (
-            <div style={{ fontSize: '12px', color: '#79c0ff' }}>{keyFeedback}</div>
+            <div style={{ fontSize: scaledFontSize(12), color: '#79c0ff' }}>{keyFeedback}</div>
           )}
 
           {healthResult && (
             <div
               style={{
-                fontSize: '12px',
+                fontSize: scaledFontSize(12),
                 color: healthResult.ok ? '#56d364' : '#ff7b72',
               }}
             >
@@ -956,6 +960,28 @@ export function SettingsPanel({
               >
                 极简模式
               </button>
+            </div>
+          </div>
+
+          <div className="setting-row">
+            <div>
+              <div>界面字体大小</div>
+              <div className="setting-desc">
+                支持 80%–140%，作用于悬浮窗、详情浮层与图表；拖动即时生效并持久化
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <input
+                type="range"
+                min={Math.round(MIN_HUD_FONT_SCALE * 100)}
+                max={Math.round(MAX_HUD_FONT_SCALE * 100)}
+                step={5}
+                value={Math.round(hudFontScale * 100)}
+                onChange={(e) => void window.api.setHudFontScale(Number(e.target.value) / 100)}
+              />
+              <span className="muted-mono" style={{ width: '40px', textAlign: 'right' }}>
+                {Math.round(hudFontScale * 100)}%
+              </span>
             </div>
           </div>
 
@@ -1103,14 +1129,14 @@ export function SettingsPanel({
             </div>
             <div className="metric-item">
               <div className="metric-label">竞价快照 / 告警 / 自选</div>
-              <div className="metric-value" style={{ fontSize: '13px' }}>
+              <div className="metric-value" style={{ fontSize: scaledFontSize(13) }}>
                 {retention.auctionSnapshotsCount} / {retention.alertEventsCount} /{' '}
                 {retention.watchlistCount}
               </div>
             </div>
           </div>
         ) : (
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>正在读取统计…</div>
+          <div style={{ fontSize: scaledFontSize(12), color: 'var(--text-secondary)' }}>正在读取统计…</div>
         )}
       </section>
 

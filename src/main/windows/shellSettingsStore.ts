@@ -1,10 +1,12 @@
 import {
   DEFAULT_BOSS_KEY,
+  DEFAULT_HUD_FONT_SCALE,
   DEFAULT_HUD_MODE,
   DEFAULT_HUD_OPACITY,
   SETTING_ALWAYS_ON_TOP,
   SETTING_AUTO_LAUNCH,
   SETTING_BOSS_KEY,
+  SETTING_HUD_FONT_SCALE,
   SETTING_HUD_MODE,
   SETTING_HUD_OPACITY,
   SETTING_HUD_POSITION,
@@ -18,7 +20,7 @@ import type {
   WindowSize,
 } from '../../shared/types';
 import type { AppDatabase } from '../storage/database';
-import { clampHudOpacity, clampHudStandardSize } from './windowGeometry';
+import { clampHudFontScale, clampHudOpacity, clampHudStandardSize } from './windowGeometry';
 
 function parseHudMode(raw: unknown): HudMode {
   return raw === 'minimal' ? 'minimal' : DEFAULT_HUD_MODE;
@@ -59,6 +61,7 @@ export class ShellSettingsStore {
     const rawPosition = this.db.getSetting<unknown>(SETTING_HUD_POSITION);
     const rawSize = this.db.getSetting<unknown>(SETTING_HUD_SIZE);
     const rawOpacity = this.db.getSetting<unknown>(SETTING_HUD_OPACITY);
+    const rawFontScale = this.db.getSetting<unknown>(SETTING_HUD_FONT_SCALE);
     const rawAlwaysOnTop = this.db.getSetting<unknown>(SETTING_ALWAYS_ON_TOP);
     const rawMuted = this.db.getSetting<unknown>(SETTING_MUTED);
     const rawBossKey = this.db.getSetting<unknown>(SETTING_BOSS_KEY);
@@ -70,6 +73,10 @@ export class ShellSettingsStore {
       hudSize: parseWindowSize(rawSize),
       hudOpacity:
         typeof rawOpacity === 'number' ? clampHudOpacity(rawOpacity) : DEFAULT_HUD_OPACITY,
+      hudFontScale:
+        typeof rawFontScale === 'number'
+          ? clampHudFontScale(rawFontScale)
+          : DEFAULT_HUD_FONT_SCALE,
       alwaysOnTop: typeof rawAlwaysOnTop === 'boolean' ? rawAlwaysOnTop : true,
       muted: typeof rawMuted === 'boolean' ? rawMuted : false,
       bossKey:
@@ -99,6 +106,12 @@ export class ShellSettingsStore {
   setHudOpacity(opacity: number): number {
     const normalized = clampHudOpacity(opacity);
     this.db.setSetting(SETTING_HUD_OPACITY, normalized);
+    return normalized;
+  }
+
+  setHudFontScale(scale: number): number {
+    const normalized = clampHudFontScale(scale);
+    this.db.setSetting(SETTING_HUD_FONT_SCALE, normalized);
     return normalized;
   }
 

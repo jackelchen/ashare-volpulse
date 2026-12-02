@@ -1,4 +1,4 @@
-name: Release (Windows & macOS)
+name: Release (Windows)
 
 on:
   push:
@@ -26,11 +26,6 @@ jobs:
             package_script: package:win
             artifact_pattern: |
               release/*.zip
-          - platform: macos
-            os: macos-latest
-            package_script: package:mac
-            artifact_pattern: |
-              release/*.dmg
 
     steps:
       - name: Checkout repository
@@ -59,9 +54,6 @@ jobs:
         run: npm run test
 
       - name: Package (${{ matrix.platform }})
-        env:
-          # 未配置 Apple 开发者签名证书时禁用自动发现，避免 macOS 打包失败
-          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run ${{ matrix.package_script }}
 
       - name: Upload build artifacts
@@ -116,5 +108,4 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             artifacts/*.zip
-            artifacts/*.dmg
             artifacts/SHA256SUMS.txt

@@ -98,8 +98,21 @@ describe('chartOption', () => {
     expect(html).not.toContain('#ff7b72');
   });
 
-  it('formats exchange ETF prices with 3 decimal places in tooltip and price axis', () => {
-    const priceSeries = new Array<number | null>(CHART_SLOT_COUNT).fill(null);
+  it('scales ECharts canvas font sizes by the UI font scale', () => {
+    const ds = makeStockDataset();
+    const base = buildEnergyChartOption(ds) as {
+      legend: { textStyle: { fontSize: number } };
+    };
+    const scaled = buildEnergyChartOption(ds, 1.3) as {
+      legend: { textStyle: { fontSize: number } };
+    };
+
+    expect(base.legend.textStyle.fontSize).toBe(11);
+    // 11 * 1.3 = 14.3，四舍五入为 14，确保 canvas 文字同步放大
+    expect(scaled.legend.textStyle.fontSize).toBe(14);
+  });
+
+  it('formats exchange ETF prices with 3 decimal places in tooltip and price axis', () => {    const priceSeries = new Array<number | null>(CHART_SLOT_COUNT).fill(null);
     priceSeries[5] = 0.622;
     const ds = makeStockDataset({
       symbol: '588170.SH',

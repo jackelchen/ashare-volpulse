@@ -302,6 +302,8 @@ export interface DesktopShellSettings {
   /** 标准模式下用户自定义的 HUD 宽高（像素）；极简模式不读取也不覆盖该值 */
   hudSize: WindowSize | null;
   hudOpacity: number;
+  /** 悬浮窗字体缩放倍率（1 为标准，仅作用于 HUD） */
+  hudFontScale: number;
   alwaysOnTop: boolean;
   muted: boolean;
   bossKey: string;
